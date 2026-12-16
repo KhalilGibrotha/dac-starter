@@ -18,6 +18,11 @@ components:
       # Pin to an immutable tag (:<sha>) for reproducibility once you adopt
       # this in earnest; :latest is fine while iterating.
       image: ghcr.io/khalilgibrotha/dac-toolkit:latest
+      # The image's inherited default command prints a usage banner and
+      # exits. Dev Spaces needs the container to stay up for the editor to
+      # attach, so idle explicitly rather than rely on the image.
+      command: ["tail"]
+      args: ["-f", "/dev/null"]
       memoryRequest: 1Gi
       # Set this to what your namespace actually grants. Claiming more than
       # the quota allows buys no headroom - the workspace is still killed at
